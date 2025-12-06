@@ -1,0 +1,290 @@
+/* AdminDashboard.css */
+
+/* Global Variables */
+:root {
+  --primary-color: #3b82f6; /* Vibrant blue */
+  --secondary-color: #1e3a8a; /* Deep blue for gradient */
+  --accent-color: #ef4444; /* Bright red for alerts */
+  --background-color: #f1f5f9; /* Soft slate background */
+  --text-color: #1f2a44; /* Darker text for contrast */
+  --card-bg: rgba(255, 255, 255, 0.9); /* Glassmorphism card background */
+  --shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  --glow: 0 0 10px rgba(59, 130, 246, 0.5);
+  --border-radius: 12px;
+}
+
+/* Layout */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--background-color) 0%, #e2e8f0 100%);
+  color: var(--text-color);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Sidebar Styles */
+.admin-sidebar {
+  width: 300px;
+  background: linear-gradient(180deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  padding: 40px 24px;
+  position: fixed;
+  height: 100vh;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-sidebar:hover {
+  box-shadow: var(--glow);
+}
+
+.admin-sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 40px 0;
+}
+
+.admin-sidebar nav ul li {
+  margin: 12px 0;
+  position: relative;
+}
+
+.admin-sidebar nav ul li a {
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 500;
+  border-radius: var(--border-radius);
+  background: rgba(255, 255, 255, 0.1);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-sidebar nav ul li a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateX(8px);
+  box-shadow: var(--glow);
+}
+
+.admin-sidebar nav ul li a::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 0;
+  background-color: #ffffff;
+  transition: height 0.3s ease;
+}
+
+.admin-sidebar nav ul li a:hover::before {
+  height: 80%;
+}
+
+.sidebar-alert {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  margin-left: 10px;
+  font-weight: 700;
+  animation: pulse 2s infinite;
+}
+
+.btn-logout {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-logout:hover {
+  background-color: #b91c1c;
+  transform: scale(1.05);
+  box-shadow: var(--glow);
+}
+
+/* Main Content Styles */
+.admin-content {
+  margin-left: 300px;
+  padding: 40px;
+  flex-grow: 1;
+  background-color: transparent;
+}
+
+/* Welcome Section Styles */
+.admin-welcome {
+  max-width: 1400px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  padding: 32px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.admin-welcome h2 {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: var(--text-color);
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.admin-welcome p {
+  font-size: 18px;
+  color: #475569;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.stat-card {
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--glow);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.stat-card h3 {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.stat-card p {
+  font-size: 16px;
+  color: #475569;
+  margin: 8px 0 0;
+  font-weight: 500;
+}
+
+.stat-card.alert {
+  border: 2px solid var(--accent-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card.alert::after {
+  content: '⚠';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 20px;
+  color: var(--accent-color);
+  animation: pulse 2s infinite;
+}
+
+.low-stock-alert {
+  display: block;
+  color: var(--accent-color);
+  font-weight: 700;
+  font-size: 15px;
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+
+/* Animations */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .admin-sidebar {
+    width: 250px;
+  }
+
+  .admin-content {
+    margin-left: 250px;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    padding: 24px;
+  }
+
+  .admin-content {
+    margin-left: 0;
+    padding: 16px;
+  }
+
+  .stats-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-welcome {
+    padding: 24px;
+  }
+
+  .admin-welcome h2 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-welcome h2 {
+    font-size: 24px;
+  }
+
+  .admin-welcome p {
+    font-size: 16px;
+  }
+
+  .stat-card h3 {
+    font-size: 28px;
+  }
+
+  .stat-card p {
+    font-size: 14px;
+  }
+}

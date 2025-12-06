@@ -1,0 +1,85 @@
+/* Page background */
+.add-product-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  /* background: linear-gradient(to right, #6dd5fa, #2980b9); */
+  padding: 20px;
+}
+
+/* Form card */
+.form-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 450px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.form-card h2 {
+  text-align: center;
+  color: #5b55e6;
+  margin-bottom: 20px;
+}
+
+/* Labels */
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Inputs */
+input, textarea {
+}
+
+input,textarea {
+  width: 90%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 2px solid #ccc;
+  max-width: 90%;
+
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+textarea {
+  resize: none;
+}
+
+input:focus, textarea:focus {
+  border-color: #2980b9;
+  box-shadow: 0px 0px 8px rgba(41, 128, 185, 0.5);
+  outline: none;
+}
+
+/* Submit button */
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(to right, #5b55e6, #5a55e6ca);
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: linear-gradient(to right, #2575fc, #6a11cb);
+  transform: scale(1.05);
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
