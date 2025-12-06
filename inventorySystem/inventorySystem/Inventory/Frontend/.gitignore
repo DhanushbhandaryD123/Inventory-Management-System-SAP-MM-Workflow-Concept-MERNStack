@@ -29,3 +29,7 @@ uploads/
 *.njsproj
 *.sln
 *.sw?
+
+.env
+uploads/
+node_modules/
