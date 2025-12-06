@@ -6,7 +6,7 @@ const Stripe = require('stripe');
 let auth;
 try { auth = require('../middleware/auth'); } catch { auth = null; }
 
-const stripe = new Stripe('***REMOVED***');
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 const orderRouter = express.Router();
 
